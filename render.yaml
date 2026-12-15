@@ -1,0 +1,18 @@
+# Render Blueprint: New > Blueprint in the Render dashboard, then pick this repository.
+services:
+  - type: web
+    name: hive
+    runtime: node
+    plan: free            # free sleeps when idle and loses data on restart: testing only
+    region: singapore
+    buildCommand: npm install
+    startCommand: npm start
+    envVars:
+      - key: PUBLIC_URL          # your https address, e.g. https://hive.onrender.com
+        sync: false
+      - key: VAPID_SUBJECT
+        value: mailto:you@example.com
+      - key: ADMIN_KEY
+        generateValue: true
+      - key: ANTHROPIC_API_KEY   # optional: turns on the AI helpers
+        sync: false
